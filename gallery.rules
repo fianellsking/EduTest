@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Existing EduBio rules for shared data and private profiles, scores and games.
+    match /artifacts/{appId}/public/data/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /artifacts/{appId}/users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Shared gallery. Only the owner can delete a post and its photo.
+    match /artifacts/{appId}/galleryPosts/{postId} {
+      function validPost(p) {
+        return p.keys().hasOnly(['owner', 'room', 'number', 'title', 'caption', 'createdAt', 'preview'])
+          && p.owner == request.auth.uid
+          && p.room is string && p.room.size() > 0 && p.room.size() <= 30
+          && p.number is int && p.number >= 1 && p.number <= 999
+          && p.title is string && p.title.size() > 0 && p.title.size() <= 100
+          && p.caption is string && p.caption.size() <= 1000
+          && p.createdAt == request.time
+          && p.preview is bytes && p.preview.size() > 0 && p.preview.size() <= 32000;
+      }
+
+      function postPath() {
+        return /databases/$(database)/documents/artifacts/$(appId)/galleryPosts/$(postId);
+      }
+
+      function photoPath() {
+        return /databases/$(database)/documents/artifacts/$(appId)/galleryPosts/$(postId)/media/photo;
+      }
+
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && validPost(request.resource.data)
+        && existsAfter(photoPath());
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid
+        && !existsAfter(photoPath());
+
+      match /media/photo {
+        allow get: if request.auth != null;
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['jpeg'])
+          && request.resource.data.jpeg is bytes
+          && request.resource.data.jpeg.size() > 0 && request.resource.data.jpeg.size() <= 720000
+          && getAfter(postPath()).data.owner == request.auth.uid;
+        allow delete: if request.auth != null && get(postPath()).data.owner == request.auth.uid
+          && !existsAfter(postPath());
+      }
+    }
+  }
+}

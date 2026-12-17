@@ -1,0 +1,7 @@
+# ไม่อัปขึ้น GitHub: โฟลเดอร์สำรอง (มีคีย์เก่า), เทสต์ และไฟล์สำหรับรันในเครื่อง
+_backup_*/
+tests/
+server.mjs
+Start-EduBio.cmd
+gallery.rules
+node_modules/
