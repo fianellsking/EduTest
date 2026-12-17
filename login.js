@@ -21,7 +21,7 @@ const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAkC9lIUXO4LOgpANFcwQ9Mq1-VoM7LM-4",
+    apiKey: "",
     authDomain: "edubio-93bd2.firebaseapp.com",
     projectId: "edubio-93bd2",
     storageBucket: "edubio-93bd2.firebasestorage.app",
