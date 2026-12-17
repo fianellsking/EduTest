@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" fill="none">
+  <defs>
+    <g id="pair" stroke-linejoin="round" stroke="#58a875">
+      <path fill="#83c991" fill-opacity=".33" d="M0 0Q-52-8-79-51Q-33-44 0 0ZM0-8Q52-20 68-66Q21-49 0-8Z"/>
+      <path d="M0 0Q-32-18-63-40M0-8Q35-33 57-55"/>
+    </g>
+    <g id="frond">
+      <path d="M0 25V-234Q-1-288 31-282C56-278 50-241 28-249C13-254 20-273 31-266" stroke="#489873" stroke-width="2.4" stroke-linecap="round"/>
+      <use href="#pair"/>
+      <use href="#pair" transform="translate(0 -39) scale(.94)"/>
+      <use href="#pair" transform="translate(0 -76) scale(.85)"/>
+      <use href="#pair" transform="translate(0 -110) scale(.75)"/>
+      <use href="#pair" transform="translate(0 -142) scale(.65)"/>
+      <use href="#pair" transform="translate(0 -171) scale(.52)"/>
+      <use href="#pair" transform="translate(0 -196) scale(.39)"/>
+      <use href="#pair" transform="translate(0 -216) scale(.26)"/>
+    </g>
+  </defs>
+  <g opacity=".86">
+    <use href="#frond" transform="translate(219 338) rotate(-22) scale(1.13)"/>
+    <use href="#frond" transform="translate(168 343) rotate(-56) scale(.75)"/>
+    <use href="#frond" transform="translate(230 353) rotate(5) scale(.9)"/>
+  </g>
+  <g fill="#64ad90">
+    <circle cx="63" cy="108" r="4"/><circle cx="38" cy="118" r="2"/><circle cx="190" cy="55" r="5"/>
+  </g>
+</svg>

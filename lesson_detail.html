@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBio - บทเรียน</title>
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="assets/utilities.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="lesson_detail.css">
+    <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+    <!-- ===== Top bar ===== -->
+    <header class="lesson-nav">
+        <div class="lesson-nav-inner">
+            <button id="backToHomeBtn" class="eb-btn eb-btn-ghost eb-btn-sm" aria-label="กลับหน้าหลัก">
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd"/></svg>
+                <span class="hidden sm:inline">หน้าหลัก</span>
+            </button>
+            <div class="min-w-0 text-center">
+                <p class="text-xs text-slate-500 leading-none mb-1">บทเรียน</p>
+                <h1 id="lessonTitle" class="lesson-title"></h1>
+            </div>
+            <a class="eb-logo text-base" href="home.html" aria-label="EduBio หน้าหลัก">
+                <span class="eb-logo-mark" aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <!-- ความคืบหน้าของบทเรียน -->
+        <nav class="lesson-stepper" id="lessonStepper" aria-label="ขั้นตอนบทเรียน">
+            <div class="step" data-step="1"><span class="step-dot">1</span><span class="step-label">ก่อนเรียน</span></div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2"><span class="step-dot">2</span><span class="step-label">ภาพรวม</span></div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3"><span class="step-dot">3</span><span class="step-label">เนื้อหา</span></div>
+            <div class="step-line"></div>
+            <div class="step" data-step="4"><span class="step-dot">4</span><span class="step-label">หลังเรียน</span></div>
+            <div class="step-line"></div>
+            <div class="step" data-step="5"><span class="step-dot">5</span><span class="step-label">สรุปผล</span></div>
+        </nav>
+        <div class="test-track" id="testTrack" hidden>
+            <span id="testCount" role="status"></span>
+            <progress id="testProgress" aria-label="จำนวนข้อที่ตอบแล้ว"></progress>
+            <button type="button" id="testJump"></button>
+        </div>
+    </header>
+
+    <main class="lesson-main">
+
+        <!-- ===== 1. Pre-test ===== -->
+        <section id="preTestSection" class="lesson-section eb-surface">
+            <div class="section-head">
+                <span class="section-icon"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#quiz"/></svg></span>
+                <div>
+                    <h2 class="section-title">แบบทดสอบก่อนเรียน</h2>
+                    <p class="section-sub">เลือกคำตอบข้อละ 1 ตัวเลือก แล้วส่งคำตอบเพื่อเริ่มเรียน</p>
+                </div>
+            </div>
+
+            <div id="preTestQuestions">
+                <!-- Questions will be loaded here by JavaScript -->
+            </div>
+
+            <div id="preTestResult" class="result-banner hidden">
+                <!-- Pre-test results will be shown here -->
+            </div>
+
+            <div class="section-actions">
+                <button id="backFromPreTestToHomeBtn" class="eb-btn eb-btn-ghost hidden">← กลับสู่บทเรียนหลัก</button>
+                <button id="submitPreTestBtn" class="eb-btn eb-btn-primary eb-btn-lg">ส่งคำตอบ</button>
+                <button id="continueToContentBtn" class="eb-btn eb-btn-primary eb-btn-lg hidden">เริ่มเรียน →</button>
+            </div>
+        </section>
+
+        <!-- ===== 2. Overview ===== -->
+        <section id="taxonomyIntroSection" class="lesson-section eb-surface hidden">
+            <div class="section-head">
+                <span class="section-icon"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#globe"/></svg></span>
+                <div>
+                    <h2 id="generalIntroTitle" class="section-title"></h2>
+                    <p class="section-sub">ดูวิดีโอและสไลด์ภาพรวมก่อนเจาะลึกแต่ละอาณาจักร</p>
+                </div>
+            </div>
+
+            <div id="generalIntroContent" class="lesson-prose">
+                <!-- General introduction text and videos will be loaded here by JavaScript -->
+            </div>
+
+            <div class="section-actions">
+                <button id="backToPreTestFromTaxonomyIntroBtn" class="eb-btn eb-btn-ghost">← ดูแบบทดสอบก่อนเรียน</button>
+                <button id="startTaxonomyLessonBtn" class="eb-btn eb-btn-primary eb-btn-lg">สำรวจทั้ง 5 อาณาจักร →</button>
+            </div>
+        </section>
+
+        <!-- ===== 3a. Kingdom selection ===== -->
+        <section id="kingdomSelectionSection" class="lesson-section eb-surface hidden">
+            <div class="section-head">
+                <span class="section-icon"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#target"/></svg></span>
+                <div>
+                    <h2 class="section-title">เลือกอาณาจักรเพื่อเรียนรู้</h2>
+                    <p class="section-sub">เรียนได้ตามลำดับที่ชอบ เมื่อพร้อมแล้วค่อยไปทำแบบทดสอบหลังเรียน</p>
+                </div>
+            </div>
+
+            <div id="kingdomCardsContainer" class="kingdom-grid">
+                <!-- Kingdom cards will be rendered here by JavaScript -->
+            </div>
+
+            <img id="teacherGuide" src="assets/teacher.webp" width="360" height="565" alt="ครูผู้ช่วย" class="teacher-inside" />
+            <div class="section-actions">
+                <button id="backFromKingdomSelectionToTaxonomyIntroBtn" class="eb-btn eb-btn-ghost">← กลับไปดูภาพรวม</button>
+            </div>
+        </section>
+
+        <!-- ===== 3b. Kingdom content ===== -->
+        <section id="contentSection" class="lesson-section eb-surface hidden">
+            <div class="section-head">
+                <span class="section-icon"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg></span>
+                <div>
+                    <h2 id="kingdomContentTitle" class="section-title"></h2>
+                </div>
+            </div>
+
+            <div id="lessonContent" class="lesson-prose">
+                <!-- Lesson content (text, video, slides) for the selected kingdom will be loaded here by JavaScript -->
+            </div>
+
+            <div class="section-actions">
+                <button id="backToKingdomSelectionBtn" class="eb-btn eb-btn-ghost">← เลือกอาณาจักรอื่น</button>
+                <button id="finishContentBtn" class="eb-btn eb-btn-primary eb-btn-lg">ทำแบบทดสอบหลังเรียน →</button>
+            </div>
+        </section>
+
+        <!-- ===== 4. Post-test ===== -->
+        <section id="postTestSection" class="lesson-section eb-surface hidden">
+            <div class="section-head">
+                <span class="section-icon"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#quiz"/></svg></span>
+                <div>
+                    <h2 class="section-title">แบบทดสอบหลังเรียน</h2>
+                    <p class="section-sub">ลองอีกครั้ง แล้วเปรียบเทียบกับคะแนนก่อนเรียน</p>
+                </div>
+            </div>
+
+            <div id="postTestQuestions">
+                <!-- Questions will be loaded here by JavaScript -->
+            </div>
+
+            <div id="postTestResult" class="result-banner hidden">
+                <!-- Post-test results will be shown here -->
+            </div>
+
+            <div class="section-actions">
+                <button id="submitPostTestBtn" class="eb-btn eb-btn-primary eb-btn-lg">ส่งคำตอบ</button>
+                <button id="viewScoresBtn" class="eb-btn eb-btn-gold eb-btn-lg hidden">ดูสรุปคะแนน →</button>
+            </div>
+        </section>
+
+        <!-- ===== 5. Summary ===== -->
+        <section id="scoreSummarySection" class="lesson-section eb-surface hidden">
+            <div class="text-center">
+                <div class="summary-trophy" aria-hidden="true">🏆</div>
+                <h2 class="section-title">สรุปคะแนน</h2>
+                <p class="section-sub">เปรียบเทียบคะแนนก่อนและหลังเรียน</p>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <p class="summary-label">คะแนนก่อนเรียน</p>
+                    <p class="summary-value"><span id="preScoreSummary"></span></p>
+                    <progress hidden id="preBar" aria-label="คะแนนก่อนเรียน"></progress>
+                </div>
+                <div class="summary-card is-post">
+                    <p class="summary-label">คะแนนหลังเรียน</p>
+                    <p class="summary-value"><span id="postScoreSummary"></span></p>
+                    <progress hidden id="postBar" aria-label="คะแนนหลังเรียน"></progress>
+                </div>
+            </div>
+            <p id="scoreDelta" class="text-center font-semibold mt-4"></p>
+
+            <div class="section-actions justify-center">
+                <button id="returnToHomeFromSummaryBtn" class="eb-btn eb-btn-primary eb-btn-lg">กลับหน้าหลัก</button>
+            </div>
+        </section>
+
+    </main>
+
+    <dialog id="reader" aria-labelledby="reader-title">
+        <div class="reader-head">
+            <div><small id="reader-type"></small><h2 id="reader-title"></h2></div>
+            <div class="reader-modes" role="group" aria-label="รูปแบบการอ่าน">
+                <button id="reader-single" aria-pressed="true">
+                    <svg class="eb-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h6"/></svg>
+                    ทีละหน้า
+                </button>
+                <button id="reader-scroll" aria-pressed="false">
+                    <svg class="eb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v6h10V2M4 22v-6h10v6M4 12h10m5-7v14m-3-11 3-3 3 3m-6 8 3 3 3-3"/></svg>
+                    เลื่อนขึ้นลง
+                </button>
+            </div>
+            <a id="reader-file" target="_blank" rel="noopener" title="เปิดไฟล์ PDF ในแท็บใหม่">PDF ↗</a>
+            <button id="reader-expand" title="ขยายเต็มหน้าต่าง" aria-label="ขยายเต็มหน้าต่าง" aria-pressed="false">
+                <svg class="eb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+            </button>
+            <button id="reader-close" aria-label="ปิดหน้าต่างอ่าน" title="ปิด (Esc)" autofocus>×</button>
+        </div>
+        <div class="reader-stage">
+            <div id="reader-paper" tabindex="0" aria-label="หน้าสื่อการเรียน"></div>
+            <span id="reader-status" role="status"></span>
+        </div>
+        <div class="reader-tools">
+            <input type="range" min="1" step="1" id="reader-track" aria-label="เลื่อนไปยังหน้า">
+            <div>
+                <button id="reader-prev" aria-label="หน้าก่อนหน้า" title="หน้าก่อนหน้า (←)">←</button>
+                <input type="number" min="1" id="reader-page" aria-label="ไปที่หน้า" inputmode="numeric">
+                <span id="reader-total"></span>
+                <button id="reader-next" aria-label="หน้าถัดไป" title="หน้าถัดไป (→)">→</button>
+            </div>
+            <div>
+                <button id="reader-out" aria-label="ย่อ">−</button>
+                <button id="reader-fit" title="ปรับให้พอดีหน้า">พอดี</button>
+                <button id="reader-in" aria-label="ขยาย">+</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Message Box (เปิด/ปิดด้วยคลาส hidden จาก lesson_detail.js) -->
+    <div class="message-box eb-overlay flex hidden" id="messageBox" role="alertdialog" aria-modal="true">
+        <div class="eb-modal text-center" style="max-width:380px">
+            <div class="eb-modal-icon">🌿</div>
+            <h2 id="messageBoxTitle" class="eb-modal-title mb-2"></h2>
+            <p id="messageBoxBody" class="text-slate-600"></p>
+            <button id="messageBoxCloseBtn" class="eb-btn eb-btn-primary eb-btn-block mt-6">ตกลง</button>
+        </div>
+    </div>
+
+    <!-- Placeholder for Chat Module -->
+    <div id="chat-module-placeholder"></div>
+
+    <!-- Custom JavaScript for lesson detail page -->
+    <script type="module" src="lesson_detail.js"></script>
+    <script type="module" src="chat_module.js"></script>
+    <script type="module">
+        // Back button from pre-test to home
+        document.getElementById('backFromPreTestToHomeBtn')?.addEventListener('click', () => {
+            window.location.href = 'home.html';
+        });
+    </script>
+</body>
+</html>

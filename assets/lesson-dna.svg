@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" fill="none">
+  <defs>
+    <g id="twist" stroke-linecap="round">
+      <path stroke="#6ab997" stroke-width="2" d="M-9 8H9M-17 16H17M-23 24H23M-26 32H26M-27 40H27M-26 48H26M-23 56H23M-17 64H17M-9 72H9"/>
+      <path d="M0 0C36 27 36 53 0 80" stroke="#2b9c83" stroke-width="4"/>
+      <path d="M0 0C-36 27-36 53 0 80" stroke="#78b776" stroke-width="4"/>
+    </g>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".32" stop-color="white"/>
+      <stop offset=".8" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edge"><path d="M0 0H220V300H0Z" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#edge)" opacity=".68">
+    <g transform="translate(175 -19) rotate(34)">
+      <use href="#twist"/>
+      <use href="#twist" transform="translate(0 80) scale(-1 1)"/>
+      <use href="#twist" y="160"/>
+      <use href="#twist" transform="translate(0 240) scale(-1 1)"/>
+      <use href="#twist" y="320"/>
+    </g>
+    <g stroke="#48a985" stroke-width="1.6">
+      <circle cx="37" cy="89" r="8"/><circle cx="130" cy="200" r="12"/>
+      <circle cx="95" cy="251" r="5"/>
+    </g>
+    <g fill="#5bad84">
+      <circle cx="53" cy="67" r="3"/><circle cx="153" cy="181" r="4"/>
+      <circle cx="78" cy="245" r="2"/>
+    </g>
+  </g>
+</svg>

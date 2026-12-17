@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBio - เกมอนุกรมวิธาน</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/utilities.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body class="page-home arcade">
+
+  <header class="home-nav">
+    <div class="home-nav-inner">
+      <div class="flex items-center gap-2">
+        <a href="home.html" class="eb-btn eb-btn-ghost eb-btn-sm" aria-label="กลับหน้าหลัก">← หน้าหลัก</a>
+        <a class="eb-logo text-xl" href="home.html"><span class="eb-logo-mark" aria-hidden="true"></span> EduBio</a>
+      </div>
+      <button id="sound" aria-label="เสียงเกม" aria-pressed="false">เสียงปิด</button>
+      <div class="eb-chip eb-chip-gold coin-display" title="เหรียญสะสม">
+        🪙 <span id="coinBalanceDisplay">0</span> <span class="hidden sm:inline">เหรียญ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-main">
+
+    <!-- ===== เลือกเกม ===== -->
+    <section id="gameHub">
+      <div class="games-hero">
+        <div>
+          <p class="hero-kicker"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#game"/></svg> EduBio Arcade</p>
+          <h1 class="home-greeting">เกมอนุกรมวิธาน</h1>
+          <p class="text-slate-600 mt-2">เลือกเกมที่ชอบ ฝึกจำแนกสิ่งมีชีวิต แล้วสะสมเหรียญ</p>
+        </div>
+        <div class="plays-box" aria-live="polite">
+          <p class="text-sm text-slate-500">สิทธิ์เล่นวันนี้</p>
+          <div class="plays-dots" id="playsDots"></div>
+          <p class="font-bold text-green-800" id="playsLeftText">กำลังโหลด...</p>
+        </div>
+      </div>
+
+      <div class="games-grid">
+        <article class="game-card" data-game="sorter">
+          <div class="cover-art art-squid" aria-hidden="true">
+            <span class="game-card-icon" hidden>🐙</span>
+          </div>
+          <div class="game-card-body">
+            <span class="record"></span>
+            <h2>ท้าแยกไฟลัม</h2>
+            <p>สลับโจทย์จากชื่อสัตว์เป็นไฟลัม ตอบถูกติดกัน 3 ข้อเพื่อเพิ่มเวลา</p>
+            <ul class="game-meta">
+              <li>⏱️ 60 วินาที</li><li>⚡ โบนัสเวลา</li>
+            </ul>
+            <button class="eb-btn eb-btn-primary eb-btn-block game-play-btn" data-play="sorter">เล่นเลย</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-game="memory">
+          <div class="cover-art art-case" aria-hidden="true">
+            <span class="game-card-icon" hidden>🔍</span>
+          </div>
+          <div class="game-card-body">
+            <span class="record"></span>
+            <h2>นักสืบชีวะ</h2>
+            <p>คัดหลักฐานที่ปนมา แล้วใช้กุญแจสองทาง (Dichotomous Key) หาสัตว์เจ้าของคดี</p>
+            <ul class="game-meta">
+              <li>6 คดีสุ่ม</li><li>ไม่จำกัดเวลา</li>
+            </ul>
+            <button class="eb-btn eb-btn-primary eb-btn-block game-play-btn" data-play="memory">เล่นเลย</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-game="bubble">
+          <div class="cover-art art-dive" aria-hidden="true">
+            <span class="game-card-icon" hidden>🤿</span>
+          </div>
+          <div class="game-card-body">
+            <span class="record"></span>
+            <h2>ล่าภาพสิ่งมีชีวิต</h2>
+            <p>ตามคำใบ้ไปถ่ายภาพสัตว์ทะเล พืช และเห็ดรา สลับให้ค้นหาเขตละ 12 ชนิด</p>
+            <ul class="game-meta">
+              <li>3 เขตสำรวจ</li><li>9 ภารกิจ</li>
+            </ul>
+            <button class="eb-btn eb-btn-primary eb-btn-block game-play-btn" data-play="bubble">เล่นเลย</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="text-center text-slate-500 text-sm mt-6">ได้เหรียญสูงสุด 6 เหรียญต่อการเล่น 1 ครั้ง · สิทธิ์จะรีเซ็ตทุกวัน</p>
+    </section>
+
+    <!-- ===== พื้นที่เล่นเกม ===== -->
+    <section id="gameStage" class="game-stage eb-surface hidden">
+      <div class="stage-head">
+        <h2 id="stageTitle" class="stage-title"></h2>
+        <div id="stageStats" class="stage-stats"></div>
+        <button type="button" id="pauseGameBtn" class="stage-control" aria-label="พักเกม" title="พักเกม (Esc)">Ⅱ พัก</button>
+        <button type="button" id="endGameBtn" class="stage-control">จบเกม</button>
+      </div>
+      <div id="stageBody" class="stage-body" tabindex="-1"></div>
+    </section>
+  </main>
+
+  <!-- ===== กล่องข้อความ / ยืนยัน / ผลลัพธ์ ===== -->
+  <dialog id="gameDialog" aria-labelledby="gameDialogTitle">
+    <div class="eb-modal text-center" style="max-width:460px">
+      <div class="eb-modal-icon" id="gameDialogIcon">🎮</div>
+      <h2 id="gameDialogTitle" class="eb-modal-title mb-2"></h2>
+      <div id="gameDialogBody" class="text-slate-600"></div>
+      <div class="flex gap-3 mt-6" id="gameDialogActions"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="games.js"></script>
+</body>
+</html>

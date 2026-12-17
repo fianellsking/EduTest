@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 410" fill="none">
+  <defs>
+    <radialGradient id="cytoplasm" cx=".32" cy=".28" r=".85">
+      <stop stop-color="#fff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#6bcbb0" stop-opacity=".48"/>
+    </radialGradient>
+    <g id="cell" stroke="#389e81" stroke-linecap="round" stroke-width="1.5">
+      <path d="M-72 12C-83-38-47-71-4-73S69-44 73 3S31 79-14 69Q-63 59-72 12Z" fill="url(#cytoplasm)"/>
+      <path d="M-65-3C-66-48-22-77 26-60M64 13Q53 54 10 61" stroke-width="1"/>
+      <circle cx="-12" cy="-7" r="25" fill="#8ad0b2" fill-opacity=".52"/>
+      <circle cx="-16" cy="-9" r="10" fill="#56b79a" fill-opacity=".55"/>
+      <g transform="translate(32 -25) rotate(54)">
+        <rect x="-16" y="-7" width="32" height="14" rx="7"/>
+        <path d="M-10 2Q-7-8-4 0T2 0T9-1"/>
+      </g>
+      <path d="M-33 18Q-6 41 19 6M-32 25Q-4 48 23 11M-20 39Q4 49 20 24"/>
+      <circle cx="38" cy="23" r="8"/><circle cx="-36" cy="-39" r="5"/>
+      <path d="M-50-15v1m-4 9v1m5 7v1m45-53v1m10-1v1m21 87v1M2 52v1" stroke-width="4"/>
+    </g>
+  </defs>
+  <g stroke="#66b897">
+    <circle cx="236" cy="188" r="129" stroke-dasharray="2 7"/>
+    <path d="M102 238A143 143 0 0 1 245 45M266 328A143 143 0 0 1 131 284"/>
+    <circle cx="98" cy="219" r="5" fill="#8dd4b8"/>
+    <circle cx="155" cy="56" r="6"/><circle cx="82" cy="106" r="10"/>
+    <circle cx="175" cy="344" r="4" fill="#8dd4b8"/>
+  </g>
+  <use href="#cell" transform="translate(232 167) rotate(-12) scale(1.12)"/>
+  <use href="#cell" transform="translate(89 285) rotate(61) scale(.61)"/>
+  <use href="#cell" transform="translate(285 365) rotate(22) scale(.42)"/>
+</svg>

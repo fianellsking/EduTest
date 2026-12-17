@@ -1,0 +1,47 @@
+# ไฟล์หน้าตาของ EduBio
+
+เว็บใช้ฟอนต์ Noto Sans Thai และ Inter แบบ variable จาก Fontsource พร้อมใบอนุญาตในโฟลเดอร์นี้ ไฟล์ `mark.svg` ใช้เป็นทั้งโลโก้และไอคอนแท็บเบราว์เซอร์ ส่วน `icons.svg` รวมไอคอนที่เรียกด้วย SVG use
+
+## การแก้ไข CSS
+
+เปิดเว็บผ่าน HTTP เช่น Live Server ใน VS Code เพื่อให้เบราว์เซอร์โหลด JavaScript modules และไอคอน SVG ได้ แก้สี ฟอนต์ และปุ่มใน `theme.css` ส่วนสไตล์เฉพาะหน้าอยู่ในไฟล์ CSS ของหน้านั้น
+
+`utilities.css` รวมคลาส Tailwind ที่หน้าเว็บและเทมเพลต JavaScript เรียกใช้แล้ว ถ้าเพิ่มคลาส Tailwind ใหม่ ให้สร้างไฟล์ใหม่จากโฟลเดอร์หลักของโปรเจกต์ด้วย PowerShell
+
+```powershell
+Set-Content "$env:TEMP\edubio-utilities.css" -Value '@tailwind base; @tailwind components; @tailwind utilities;' -Encoding ascii
+npx.cmd --yes tailwindcss@3.4.17 -i "$env:TEMP\edubio-utilities.css" -o assets/utilities.css --content './*.{html,js}' --minify
+```
+
+## ภาพประกอบ
+
+สร้างด้วย ImageGen ในตัว แล้วบันทึกเป็น WebP แยกภาพปกเป็นหกไฟล์ตามชื่อคลาสใน `theme.css` เปลี่ยนแต่ละปกได้แยกกัน ส่วน `teacher.webp` มาจากภาพครูต้นฉบับของเว็บ และกลับด้านด้วย CSS เฉพาะในหน้าเลือกอาณาจักร
+
+### assets/biology.webp
+
+Wide landscape 3:2 premium 3D illustration for a modern Thai high-school biology learning site. One delightful still life isolated on an extremely pale mint green studio background (#edfaf3), soft contact shadows. Centerpiece a large beautiful ivory and emerald green student microscope with dark teal eyepiece pointing upper left, gold details, stage and objective lenses, facing left, standing just right of center; left a short stack of two chunky closed hardcover textbooks emerald green and butter yellow with cream pages and bookmark, a clear round glass flask partly filled with luminous aqua water holding a small botanical cutting with fresh bright green leaves on top of the books. A single small detailed yellow and black butterfly hovering above the left leaves. On the right of microscope a large freestanding twisting double helix model in turquoise and mint with yellow rungs, and a small glass conical flask of golden yellow liquid in front. A few lush stylized tropical monstera leaves and fern fronds behind the objects on each side, a couple tiny leaves and white daisies at the base. Floating translucent air bubbles and tiny gold sparkles. Bright soft sunlight from upper left. High-end stylized 3D editorial render like bespoke collectible designer toys, friendly rounded shapes, convincing smooth matte resin, frosted glossy glass, beautiful shadows. Rich spring greens with yellow accents. Cohesive pleasing silhouette, composition fills width, slightly elevated front view, compact arrangement. Keep everything fully visible with a little clear margin all around, background edges uniformly pale mint, no horizon, no table edge. No text or letters, no logos, no labels, no numbers, no person, no UI.
+
+### ภาพต้นฉบับสำหรับ forest.webp, brain.webp, motion.webp, squid.webp, puzzle.webp และ reef.webp
+
+Create a precision asset sheet for educational website cover images. Overall image landscape 3:2, EXACT grid of 2 columns by 3 rows, six equally sized landscape rectangular tiles, each wide tile ratio 2.25 to 1, perfectly flush, edge to edge, NO gutters, borders, dividers, rounded corners, lettering, numbers, or text. Each tile is a distinct scene on a different pastel colored background. High-end stylized polished 3D editorial renders like bespoke collectible designer toys, friendly rounded shapes, smooth matte resin, soft studio shadows and playful small details. Saturated vibrant colors. For a high school biology learning site. Center each object group in its own wide cell, fill around 75% of cell height, with clear empty margin each side, no objects cross seams. Top left tile: enchanting tiny forest diorama of red and white spotted mushrooms, moss, ferns, little flowers and a yellow butterfly, mint green background. Top right: sculpted coral pink anatomical human brain model with a few floating tiny neural connections, pale periwinkle blue background. Middle left: one dynamic stylized cream running sneaker with green laces and orange details, little swoosh motion lines and sparks, warm pastel butter yellow background. Middle right: cute detailed orange-red octopus surrounded by a seashell, purple starfish, seaweeds and floating bubbles, light turquoise background. Bottom left: three interlocking chunky colorful 3D jigsaw puzzle pieces (purple, pink, yellow) with a few tiny floating stars, pale lavender background. Bottom right: orange clownfish swimming over a little coral reef with an open oyster with a pearl and air bubbles, light sky blue underwater background. SIX tiles 2 across, 3 down, equal width, equal height. No typography at all.
+
+
+### assets/sprout.webp
+
+Create one premium 3D mascot character asset isolated on a transparent background. A single utterly charming plump green tree frog biology student, in a small ivory lab coat with an emerald bow tie, cute little pair of sprout leaves growing out of its head, little yellow cheek dots, sitting, facing three-quarter to the left, holding a brass circular magnifying glass up to one eye, enlarging that eye slightly. Bright happy gently open smile, glossy dark eyes with sparkling white reflections. Friendly confident curious. Designer vinyl collectible style, immaculate soft matte textures, elegant soft lighting with warm yellow rim light, quality studio render, silky smooth shapes and round shapes with gently detailed glass lens and brass. Compact centered silhouette. Full body visible, generous clear margins, square canvas. Only the one frog character, no other objects, no scenery, no writing, no base, no text, no logos.
+
+### assets/meadow.webp
+
+Wide 16:10 landscape wallpaper illustration, extremely polished whimsical 3D botanical dreamscape as a pastel mint green login page background. Leave the huge central area (80 percent of image) completely clear nearly uniform very pale luminous mint green (#edfcf4) gently gradient to soft ivory sun glow. No central subjects. Frame the picture very lightly with lush fresh green rounded glossy leaves growing inward just at the far edges and in two bottom corners, little speckles of dew, small white daisies, miniature mushrooms with red caps, few yellow flowers. Small cute yellow honeybee flying along far left margin. Faint floating translucent bubbles and golden star sparkles sparsely scattered near sides. Very low rolling mint grassy hills far distant in soft focus running along the bottom 12% edge. A few softly blurred jade tree leaves hang from the top right corner. Beautiful soft rim lighting, uplifting natural lighting, depth of field, a charming nature world with highly finished premium 3D animation art direction. Keep center 80 percent absolutely uncluttered palest mint for later text overlay. No letters, no text, no UI, no watermark, no buildings.
+
+### assets/meadow-mobile.webp
+
+A vertical phone wallpaper illustration 9:16, huge area of clean very pale mint background, a cute magical botanical study garden. Airy glowing natural light, polished premium round 3D diorama style, pastel gradients and soft depth of field. The central 92% of the image is plain mint-colored empty space. Restrict the scenery to only the bottom 8% where we see low grassy green rolling hills with tiny little white daisies, small red mushrooms, curled fern sprouts, dew drops on leaves, a few glowing sparkles. A couple tiny round green leaves hanging at very top right, a tiny cute flying yellow honeybee just at the top center, lots of space around. No letters, no text, no characters other than the bee, no watermark, no UI, no graphics. Leave top left clear.
+
+### assets/pond.webp
+
+Wide landscape 16:10 dreamy softly lit 3D nature illustration for a high-school biology website wallpaper. Lush tropical lily pond with pastel jade water and lily pads, very distant rolling hills under a pale aqua morning sky, delicate cream fluffy clouds with sparkling dappled light. Frame the entire scene with cute detailed curled ferns and leafy branches at far left and far right, white and peach lotus flowers at water level in both lower corners, small adorable red ladybug sitting on a leaf at lower leftmost side, tiny blue dragonfly on the far right. A few twinkling glowing gold specks. Leave the middle 75% quiet very pale mint blue empty space. Low horizon at bottom quarter, far away haze, soft bokeh. Keep most detail and color in the far left and right 12 percent. Professional refined storybook style, polished softly rounded 3D stylized diorama. Friendly, fresh, uplifting and very bright. Full bleed. No text, no lettering or graphics or UI, no frogs, no human.
+
+### assets/lagoon.webp
+
+A wide 16:9 underwater background for a premium casual sidescrolling arcade game in a luminous tropical coral lagoon. High quality 3D animation style, enchanting translucent azure water, soft aqua and golden god rays from rippling water surface above, distant silhouettes of rounded rock arches and layered turquoise corals in soft focus. Medium blue serene water across the entire open middle 75% of the scene, plenty of negative space for game sprites. Detailed sculptural vibrant pink and purple corals, blue tube sponges, seaweed, rocks and sand as a thin strip framing along the bottom edge and the bottom corners ONLY. Smooth forms, pleasing atmosphere and soft glow with visual depth. No fish, no shells, no jellyfish, no other animals, no items, no obstacles or characters. Clean purely environmental backdrop, no text or UI.

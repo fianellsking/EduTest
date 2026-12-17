@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBio - ยินดีต้อนรับ</title>
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="assets/utilities.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="page-login">
+    <header class="welcome-nav">
+      <a class="eb-logo" href="index.html"><span class="eb-logo-mark" aria-hidden="true"></span>EduBio</a>
+      <button class="help-btn" type="button" id="helpBtn"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#help"/></svg> วิธีใช้งาน</button>
+    </header>
+    <main class="login-shell">
+      <section class="login-hero">
+        <!-- <p class="grade"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> สำหรับนักเรียน ม.4 – ม.6</p> -->
+        <h1>เรียนชีววิทยา<br><span>ให้<em>สนุก</em>และเข้าใจง่าย</span></h1>
+        <p class="login-tagline">บทเรียนวิดีโอ แบบทดสอบ เกม และผู้ช่วย AI ในที่เดียว</p>
+        <img class="hero-art" src="assets/biology.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      </section>
+      <section class="login-card eb-surface" aria-label="บัญชีผู้เรียน">
+
+        <form id="loginForm">
+          <h2>ยินดีต้อนรับ <span aria-hidden="true">👋</span></h2>
+          <p class="form-intro">เข้าสู่ระบบเพื่อเริ่มเรียนกับ EduBio</p>
+          <button id="googleLogin" type="button" class="eb-btn eb-btn-secondary eb-btn-block google-btn">
+            <img src="assets/google.svg" alt="" width="22" height="22">
+            เข้าสู่ระบบด้วย Google
+          </button>
+          <div class="eb-divider">หรือใช้อีเมล</div>
+          <div class="eb-field">
+            <label class="eb-label" for="loginEmail">อีเมล</label>
+            <div class="field-box">
+              <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>
+              <input type="email" id="loginEmail" class="eb-input" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="eb-field">
+            <label class="eb-label" for="loginPassword">รหัสผ่าน</label>
+            <div class="field-box">
+              <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>
+              <input type="password" id="loginPassword" class="eb-input" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required>
+              <button type="button" class="togglePassword" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#eye"/></svg></button>
+            </div>
+          </div>
+          <button type="submit" id="loginSubmit" class="eb-btn eb-btn-primary eb-btn-block">
+            เข้าสู่ระบบ <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg>
+          </button>
+          <p class="switch-row">ยังไม่มีบัญชี?
+            <button type="button" class="auth-switch" id="signupBtn">สมัครสมาชิก</button>
+          </p>
+        </form>
+
+        <form id="signupForm" hidden>
+          <h2>สมัครสมาชิก</h2>
+          <p class="form-intro">สร้างบัญชีเพื่อเก็บคะแนนและติดตามผลการเรียน</p>
+          <div class="eb-field">
+            <label class="eb-label" for="signupUsername">ชื่อผู้ใช้</label>
+            <div class="field-box">
+              <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg>
+              <input type="text" id="signupUsername" class="eb-input" placeholder="ชื่อที่ต้องการให้แสดง" autocomplete="name" required>
+            </div>
+          </div>
+          <div class="eb-field">
+            <label class="eb-label" for="signupEmail">อีเมล</label>
+            <div class="field-box">
+              <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>
+              <input type="email" id="signupEmail" class="eb-input" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="eb-field">
+            <label class="eb-label" for="signupPassword">รหัสผ่าน</label>
+            <div class="field-box">
+              <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>
+              <input type="password" id="signupPassword" class="eb-input" placeholder="อย่างน้อย 6 ตัวอักษร" autocomplete="new-password" required>
+              <button type="button" class="togglePassword" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#eye"/></svg></button>
+            </div>
+          </div>
+          <div class="eb-field">
+            <label class="eb-label" for="signupConfirmPassword">ยืนยันรหัสผ่าน</label>
+            <div class="field-box">
+              <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#lock"/></svg>
+              <input type="password" id="signupConfirmPassword" class="eb-input" placeholder="กรอกรหัสผ่านอีกครั้ง" autocomplete="new-password" required>
+              <button type="button" class="togglePassword" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#eye"/></svg></button>
+            </div>
+          </div>
+          <button type="submit" id="signupSubmit" class="eb-btn eb-btn-primary eb-btn-block">
+            สมัครสมาชิก <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg>
+          </button>
+          <p class="switch-row">มีบัญชีอยู่แล้ว?
+            <button type="button" class="auth-switch" id="loginBtn">เข้าสู่ระบบ</button>
+          </p>
+        </form>
+        <p id="authStatus" role="status" hidden></p>
+      </section>
+    </main>
+    <footer class="welcome-footer">© 2026 EduBio</footer>
+
+    <dialog id="helpDialog" class="eb-modal" aria-labelledby="helpTitle">
+      <form method="dialog">
+        <button class="eb-modal-close" aria-label="ปิด">×</button>
+        <h2 id="helpTitle" class="eb-modal-title">วิธีใช้งาน EduBio</h2>
+        <ol>
+          <li><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg><div><strong>เข้าสู่ระบบ</strong>ใช้บัญชี Google ได้ทันที หรือกด “สมัครสมาชิก” เพื่อสร้างบัญชีด้วยอีเมล</div></li>
+          <li><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg><div><strong>เลือกบทเรียน</strong>ลองทำแบบทดสอบก่อนเรียน ดูวิดีโอและสไลด์ แล้วทำแบบทดสอบหลังเรียนเพื่อดูพัฒนาการ</div></li>
+          <li><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#game"/></svg><div><strong>ทบทวนความรู้</strong>เล่นเกมหรือทำควิซประจำวัน ถ้าสงสัยตรงไหน ลองกด “ถามบอต” ในหน้าหลักหรือหน้าบทเรียน</div></li>
+        </ol>
+        <button class="eb-btn eb-btn-primary eb-btn-block">เข้าใจแล้ว</button>
+      </form>
+    </dialog>
+
+    <dialog id="messageModal" class="eb-modal text-center" aria-labelledby="messageModalTitle" aria-describedby="messageModalBody">
+      <h2 id="messageModalTitle" class="eb-modal-title mb-2"></h2>
+      <p id="messageModalBody" class="text-slate-600"></p>
+      <form method="dialog"><button class="eb-btn eb-btn-primary eb-btn-block mt-6">ตกลง</button></form>
+    </dialog>
+
+    <script src="login-ui.js"></script>
+</body>
+</html>

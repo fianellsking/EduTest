@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBio - หน้าหลัก</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/utilities.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="page-home classroom">
+
+  <!-- ===== Top navigation ===== -->
+  <header class="home-nav">
+    <div class="home-nav-inner">
+      <a class="eb-logo text-xl" href="home.html">
+        <span class="eb-logo-mark" aria-hidden="true"></span> EduBio
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="eb-chip eb-chip-gold coin-display" title="เหรียญสะสม">
+          🪙 <span id="coinBalanceDisplay">0</span> <span class="hidden sm:inline">เหรียญ</span>
+        </div>
+
+        <!-- Profile menu -->
+        <div class="profile-menu" id="profileMenu">
+          <button type="button" class="profile-menu-trigger" id="profileMenuBtn" aria-label="เมนูโปรไฟล์" aria-haspopup="true" aria-expanded="false">
+            <span class="profile-avatar" id="userAvatar">?</span>
+            <svg class="w-4 h-4 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+          </button>
+          <div class="profile-menu-panel hidden" id="profileMenuPanel" role="menu">
+            <button type="button" id="viewProfileBtn" class="profile-menu-item" role="menuitem">👤 ดูโปรไฟล์และคะแนน</button>
+            <button type="button" id="editProfileBtn" class="profile-menu-item" role="menuitem">✏️ แก้ไขโปรไฟล์</button>
+            <a href="https://forms.gle/y8WNhR9guYGYgQNV8" target="_blank" rel="noopener" class="profile-menu-item" role="menuitem">📋 แบบประเมินเว็บไซต์</a>
+            <div class="profile-menu-sep"></div>
+            <button type="button" id="logoutBtn" class="profile-menu-item text-red-600" role="menuitem">🚪 ออกจากระบบ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-main">
+
+    <!-- ===== Welcome + daily quiz ===== -->
+    <section class="home-hero">
+      <div class="home-hero-text eb-surface">
+        <div>
+          <p class="hero-kicker"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg> ห้องเรียนชีววิทยา ม.ปลาย</p>
+          <h1 id="userGreeting" class="home-greeting">สวัสดี!</h1>
+          <p>เลือกบทเรียน หรือฝึกฝนผ่านเกม</p>
+          <a href="games.html" class="eb-btn eb-btn-primary"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#game"/></svg> ไปโซนเกม</a>
+        </div>
+        <img class="home-frog" src="assets/sprout.webp" width="600" height="600" alt="">
+      </div>
+      <div class="home-quiz-card eb-surface">
+        <p class="hero-kicker"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#target"/></svg> ท้าทายตัวเอง</p>
+        <h2>ควิซประจำวัน</h2>
+        <p>ตอบ 3 ข้อ รับสูงสุด 6 เหรียญ</p>
+        <button id="dailyQuizBtn" class="eb-btn eb-btn-gold">เริ่มทำควิซ <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ===== Lessons ===== -->
+    <section>
+      <div class="flex items-end justify-between mb-4">
+        <h2 class="home-section-title"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg> บทเรียนทั้งหมด</h2>
+      </div>
+
+      <div id="lessonCardsContainer" class="lesson-grid">
+        <article class="lesson-card is-available" data-lesson="taxonomy" tabindex="0" role="link" aria-label="เข้าสู่บทเรียนอนุกรมวิธาน">
+          <div class="lesson-card-cover cover-art art-forest">
+            <span class="lesson-badge lesson-badge-open">พร้อมเรียน</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>อนุกรมวิธาน</h3>
+            <p>รู้จัก 5 อาณาจักรของสิ่งมีชีวิต ฝึกจัดกลุ่มและเรียนรู้หลักการตั้งชื่อวิทยาศาสตร์</p>
+            <div class="lesson-progress" data-progress-for="taxonomy"></div>
+            <span class="lesson-cta">เริ่มเรียน <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></span>
+          </div>
+        </article>
+
+        <article class="lesson-card is-locked" aria-disabled="true">
+          <div class="lesson-card-cover cover-art art-brain">
+            <span class="lesson-badge">เร็ว ๆ นี้</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>ระบบประสาท</h3>
+            <p>สำรวจการทำงานของสมองและการส่งสัญญาณของเซลล์ประสาท</p>
+          </div>
+        </article>
+
+        <article class="lesson-card is-locked" aria-disabled="true">
+          <div class="lesson-card-cover cover-art art-motion">
+            <span class="lesson-badge">เร็ว ๆ นี้</span>
+          </div>
+          <div class="lesson-card-body">
+            <h3>การเคลื่อนที่</h3>
+            <p>ค้นหาว่าสิ่งมีชีวิตแต่ละชนิดเคลื่อนที่ได้อย่างไร</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Feedback and gallery ===== -->
+    <section class="home-links" aria-label="แบบประเมินและบอร์ดผลงาน">
+      <div class="home-feedback eb-surface">
+        <div>
+          <h2 class="font-bold text-slate-800">ช่วยเราพัฒนา EduBio</h2>
+          <p class="text-sm text-slate-500">เล่าประสบการณ์การเรียนให้เราฟัง ใช้เวลาไม่ถึง 2 นาที</p>
+        </div>
+        <a href="https://forms.gle/y8WNhR9guYGYgQNV8" target="_blank" rel="noopener" class="eb-btn eb-btn-secondary">ทำแบบประเมิน ↗</a>
+      </div>
+      <a href="gallery.html" class="eb-btn eb-btn-primary"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#gallery"/></svg> บอร์ดผลงาน</a>
+    </section>
+
+    <p class="home-credit">&copy; 2026 EduBio</p>
+  </main>
+
+  <!-- ===== Edit Profile Modal (เปิดด้วย style.display) ===== -->
+  <div id="profileModal" class="modal eb-overlay" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="eb-modal profile-modal-content">
+      <h2 id="profileModalTitle" class="eb-modal-title">แก้ไขโปรไฟล์</h2>
+      <p class="eb-modal-sub">ข้อมูลนี้ใช้สำหรับส่งคะแนนให้คุณครู</p>
+
+      <div class="eb-field">
+        <label for="profileFullNameInput" class="eb-label">ชื่อ-นามสกุล</label>
+        <input type="text" name="ชื่อ-นามสกุล" id="profileFullNameInput" placeholder="ชื่อ นามสกุลของคุณ" class="eb-input" autocomplete="name">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="eb-field">
+          <label for="profileClassInput" class="eb-label">ห้องเรียน</label>
+          <input type="text" name="ห้อง" id="profileClassInput" placeholder="เช่น ม.4/1" class="eb-input">
+        </div>
+        <div class="eb-field">
+          <label for="profileNumberInput" class="eb-label">เลขที่</label>
+          <input type="number" name="เลขที่" id="profileNumberInput" placeholder="เช่น 12" class="eb-input" min="1" inputmode="numeric">
+        </div>
+      </div>
+      <div class="eb-field">
+        <label for="profileStudentIdInput" class="eb-label">เลขประจำตัวนักเรียน</label>
+        <input type="text" name="เลขประจำตัว" id="profileStudentIdInput" placeholder="เลขประจำตัวนักเรียนของคุณ" class="eb-input" inputmode="numeric">
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <button id="closeProfileModalBtn" class="eb-btn eb-btn-ghost flex-1">ยกเลิก</button>
+        <button id="saveProfileBtn" class="eb-btn eb-btn-primary flex-1">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== View Profile Modal (เปิดด้วย style.display) ===== -->
+  <div class="display-profile-modal eb-overlay" id="displayProfileModal" role="dialog" aria-modal="true" aria-labelledby="displayProfileTitle">
+    <div class="eb-modal display-profile-modal-content" style="max-width:480px">
+      <button type="button" class="eb-modal-close" data-close-display-profile aria-label="ปิด">&times;</button>
+
+      <div class="flex items-center gap-4 mb-6">
+        <span class="profile-avatar profile-avatar-lg" id="displayAvatar">?</span>
+        <div class="min-w-0">
+          <h2 id="displayProfileTitle" class="text-xl font-bold text-slate-800 truncate"><span id="displayFullName"></span></h2>
+          <p class="text-slate-500 text-sm">โปรไฟล์และคะแนนของคุณ</p>
+        </div>
+      </div>
+
+      <dl class="profile-info-grid">
+        <div><dt>ชั้น</dt><dd id="displayClass"></dd></div>
+        <div><dt>เลขที่</dt><dd id="displayNumber"></dd></div>
+        <div><dt>เลขประจำตัว</dt><dd id="displayStudentId"></dd></div>
+        <div class="is-gold"><dt>เหรียญสะสม</dt><dd><span id="displayCoinAmount"></span> 🪙</dd></div>
+      </dl>
+
+      <h3 class="font-bold text-slate-800 mt-6 mb-3">คะแนนบทเรียน</h3>
+      <div id="lessonScoresDisplay" class="max-h-60 overflow-y-auto pr-1 space-y-2 eb-scroll">
+        <!-- Lesson scores will be dynamically inserted here -->
+      </div>
+      <p class="text-slate-400 text-sm italic hidden" id="noScoresMessage">ยังไม่มีคะแนนบทเรียน</p>
+
+      <button id="closeDisplayProfileModalBtn" class="eb-btn eb-btn-secondary eb-btn-block mt-6">ปิด</button>
+    </div>
+  </div>
+
+  <!-- ===== Message Box (เปิดด้วย style.display จาก home.js) ===== -->
+  <div class="modal eb-overlay" id="messageBox" role="alertdialog" aria-modal="true">
+    <div class="eb-modal text-center" style="max-width:380px">
+      <div class="eb-modal-icon">🌿</div>
+      <h2 id="messageBoxTitle" class="eb-modal-title mb-2"></h2>
+      <p id="messageBoxBody" class="text-slate-600"></p>
+      <button id="messageBoxCloseBtn" class="eb-btn eb-btn-primary eb-btn-block mt-6">ตกลง</button>
+    </div>
+  </div>
+
+  <div id="chat-module-placeholder"></div>
+
+  <script type="module" src="home.js"></script>
+  <script type="module" src="chat_module.js"></script>
+</body>
+</html>

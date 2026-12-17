@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บอร์ดผลงาน | EduBio</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/utilities.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a href="home.html" class="eb-logo"><span class="eb-logo-mark" aria-hidden="true"></span>EduBio</a>
+      <a href="home.html" class="eb-btn eb-btn-ghost"><svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg> กลับหน้าหลัก</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="banner">
+      <h1>บอร์ดผลงาน</h1>
+      <p>แบ่งปันภาพวาด สรุปบทเรียน และไอเดียชีววิทยากับเพื่อน ๆ</p>
+      <button class="eb-btn eb-btn-gold" id="createPost" disabled>
+        <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#upload"/></svg> แชร์ผลงาน
+      </button>
+      <div class="photos" aria-hidden="true">
+        <div><img src="assets/kingdom-plantae.webp" alt=""></div>
+        <div><img src="assets/kingdom-animalia.webp" alt=""></div>
+        <div><img src="assets/kingdom-fungi.webp" alt=""></div>
+      </div>
+    </section>
+
+    <section aria-label="ผลงานนักเรียน">
+      <div class="toolbar">
+        <div class="scope">
+          <button id="all" aria-pressed="true">ทั้งหมด</button>
+          <button id="mine" aria-pressed="false">ของฉัน</button>
+        </div>
+        <div class="filters">
+          <label>
+            <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg>
+            <select id="room" aria-label="กรองตามห้องเรียน"><option value="">ทุกห้อง</option></select>
+          </label>
+          <label>
+            <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#sort"/></svg>
+            <select id="sort" aria-label="เรียงผลงาน">
+              <option value="asc">เลขที่น้อยไปมาก</option>
+              <option value="desc">เลขที่มากไปน้อย</option>
+              <option value="recent">ใหม่ล่าสุด</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p id="connection" role="status"></p>
+      <p id="count" role="status"></p>
+      <div id="posts"></div>
+      <button id="more" class="eb-btn eb-btn-secondary" hidden>ดูเพิ่มเติม</button>
+      <div class="placeholder eb-card" id="placeholder">
+        <img src="assets/sprout.webp" width="152" height="152" alt="">
+        <h2 id="state" role="status">กำลังเปิดบอร์ด…</h2>
+        <p id="hint"></p>
+        <button class="eb-btn eb-btn-secondary" id="retry" hidden>ลองอีกครั้ง</button>
+        <button class="eb-btn eb-btn-secondary" id="reset" hidden>ดูผลงานทั้งหมด</button>
+      </div>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+
+  <template id="card">
+    <button class="post eb-card">
+      <img alt="" loading="lazy">
+      <span class="summary">
+        <span class="byline"><span class="student"></span><span class="owner" hidden>ของฉัน</span></span>
+        <strong></strong>
+        <time></time>
+      </span>
+    </button>
+  </template>
+
+  <dialog class="eb-modal" id="composer" aria-labelledby="composerTitle">
+    <form id="postForm">
+      <fieldset>
+        <button type="button" class="eb-modal-close" aria-label="ปิด">×</button>
+        <h2 class="eb-modal-title" id="composerTitle">แชร์ผลงาน</h2>
+        <p class="privacy">ทุกบัญชีที่เข้าสู่ระบบจะเห็นรูป ข้อความ ห้อง และเลขที่ของคุณ กรุณาเช็กว่าไม่มีข้อมูลส่วนตัวในภาพ</p>
+        <label class="picker">
+          <input type="file" id="picture" accept="image/jpeg,image/png,image/webp" aria-label="เลือกรูปผลงาน">
+          <img alt="ตัวอย่างผลงาน" id="preview" hidden>
+          <svg class="eb-icon" aria-hidden="true"><use href="assets/icons.svg#gallery"/></svg>
+          <strong id="pickLabel">เลือกรูปภาพ</strong>
+          <span>JPG, PNG หรือ WebP ไม่เกิน 10 MB</span>
+        </label>
+        <div class="row">
+          <label>ห้องเรียน
+            <input class="eb-input" id="classroom" placeholder="เช่น ม.4/1" maxlength="30" required>
+          </label>
+          <label>เลขที่
+            <input class="eb-input" id="studentNumber" type="number" min="1" max="999" inputmode="numeric" placeholder="เช่น 12" required>
+          </label>
+        </div>
+        <label>ชื่อผลงาน
+          <input class="eb-input" id="title" maxlength="100" placeholder="เช่น วงจรชีวิตของผีเสื้อ" required>
+        </label>
+        <label>คำอธิบาย <span>(ไม่บังคับ)</span>
+          <textarea class="eb-input" id="caption" rows="3" maxlength="1000" placeholder="เล่าสิ่งที่ค้นพบ หรือเทคนิคที่อยากแบ่งปัน"></textarea>
+        </label>
+        <p id="formError" role="alert"></p>
+        <button class="eb-btn eb-btn-primary eb-btn-block" id="publish" type="submit" disabled>โพสต์ผลงาน</button>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <dialog class="eb-modal" id="viewer" aria-labelledby="viewTitle">
+    <button class="eb-modal-close" aria-label="ปิด">×</button>
+    <p id="viewAuthor" class="student"></p>
+    <h2 id="viewTitle" class="eb-modal-title"></h2>
+    <div class="photo-frame">
+      <button id="zoom" type="button" aria-label="ขยายรูป" aria-pressed="false"><img id="fullPhoto" alt=""></button>
+    </div>
+    <p id="photoStatus" role="status"></p>
+    <p id="viewCaption"></p>
+    <button class="eb-btn eb-btn-danger-soft" id="remove" hidden>ลบผลงาน</button>
+  </dialog>
+
+  <dialog class="eb-modal" id="confirmDelete" aria-labelledby="confirmTitle">
+    <h2 class="eb-modal-title" id="confirmTitle">ลบผลงานนี้ไหม?</h2>
+    <p>รูปภาพและข้อความจะถูกลบออกจากบอร์ดและกู้คืนไม่ได้</p>
+    <p id="deleteError" role="alert"></p>
+    <div class="row">
+      <button class="eb-btn eb-btn-ghost" id="cancel" autofocus>ยกเลิก</button>
+      <button class="eb-btn eb-btn-danger-soft" id="deletePost">ยืนยันการลบ</button>
+    </div>
+  </dialog>
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>
